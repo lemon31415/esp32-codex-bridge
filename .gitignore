@@ -1,0 +1,64 @@
+# ==== 敏感信息（严禁入库）====
+*.token
+.env
+.env.*
+**/bridge.local.json
+**/config.toml
+**/*secret*
+**/*key*.txt
+
+# ==== 运行数据与数据库 ====
+data/
+experiments/raw/
+backup/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# ==== 日志与原始事件 ====
+*.log
+*.jsonl
+.tmp/
+
+# ==== Python ====
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ==== 构建产物 ====
+proto/*.exe
+dist/
+build/
+
+# ==== 编辑器与系统 ====
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.editorconfig
+.idea/
+Thumbs.db
+desktop.ini
+*.bak-*
+
+# 测试产物
+bridge-test-result.json
+
+
+# 固件本机配置与构建产物
+esp32_firmware/include/secrets.h
+esp32_firmware/.pio/
+esp32_firmware/main/secrets.h
+esp32_firmware/build/
+
+# ==== 历史快照（需要入库，覆盖上面的 *.bak-* 规则）====
+!legacy/snapshots/
+!legacy/snapshots/**
+# 本机路径与临时文件
+config/hub.core.txt
+proto/*.old-*
+
+# ESP-IDF 组件（首次 build 会自动下载）
+esp32_firmware/managed_components/

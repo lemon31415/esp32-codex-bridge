@@ -1,0 +1,14 @@
+# 运行期依赖（Python 3.12）
+faster-whisper==1.0.3
+ctranslate2==4.9.1
+av==12.3.0
+onnxruntime==1.32.0
+tokenizers==0.23.3
+huggingface_hub==0.36.2
+numpy==2.5.5
+websockets==17.4
+pillow==13.0.0
+# 语音播报：直接调用 Windows SAPI 合成语音（仅 Windows）
+pywin32==312
+# 研究数据中心界面（仅桌面管理程序需要，不影响桥接服务）
+PySide6==6.12.1

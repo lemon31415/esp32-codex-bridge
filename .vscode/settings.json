@@ -1,0 +1,24 @@
+{
+  "files.encoding": "utf8",
+  "files.autoGuessEncoding": false,
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "editor.formatOnSave": false,
+  "editor.tabSize": 4,
+  "editor.rulers": [100],
+  "python.defaultInterpreterPath": "${env:LOCALAPPDATA}\\Programs\\Python\\Python312\\python.exe",
+  "python.analysis.typeCheckingMode": "basic",
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true
+  },
+  "search.exclude": {
+    "legacy/**": true,
+    "**/__pycache__": true
+  },
+  "files.associations": {
+    "*.cs": "csharp"
+  },
+  "git.autofetch": false,
+  "cmake.sourceDirectory": "D:/CodexWorkspace/esp32-codex-bridge/esp32_firmware"
+}

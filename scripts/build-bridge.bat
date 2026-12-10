@@ -1,0 +1,23 @@
+@echo off
+chcp 65001 >nul
+setlocal
+set CSC=%windir%\Microsoft.NET\Framework64\v4.0.30319\csc.exe
+set SRC=%~dp0..\proto\CodexBridgeRelay.cs
+set OUT=%~dp0..\proto\codexbridge.exe
+
+if not exist "%CSC%" (
+  echo ??? .NET Framework ???: %CSC%
+  echo ??? .NET Framework 4.x ????
+  pause
+  exit /b 1
+)
+
+echo ??????? ...
+"%CSC%" /nologo /target:exe /out:"%OUT%" "%SRC%"
+if errorlevel 1 (
+  echo ????????"?????"??????? Codex ??????
+  pause
+  exit /b 1
+)
+echo ????: %OUT%
+pause

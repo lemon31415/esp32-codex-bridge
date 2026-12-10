@@ -1,0 +1,5 @@
+# GPU 运行库（NVIDIA 专有许可，不可再分发；仅 Windows 可用）
+# 若安装失败，程序会自动退回 CPU
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.9.0.52
+nvidia-cuda-nvrtc-cu12==12.9.86

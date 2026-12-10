@@ -1,0 +1,12 @@
+@echo off
+chcp 65001 >nul
+rem ?? Python ???? 3.12?? IDF ?????? 3.11??????????????
+set "IDF_PYTHON_ENV_PATH=D:\Espressif\python_env\idf5.5_py3.11_env"
+call "D:\Espressif\frameworks\esp-idf-v5.5.6\export.bat" >nul 2>&1
+if errorlevel 1 (
+  echo [??] IDF ??????
+  exit /b 1
+)
+cd /d "%~dp0..\esp32_firmware"
+idf.py %*
+exit /b %errorlevel%

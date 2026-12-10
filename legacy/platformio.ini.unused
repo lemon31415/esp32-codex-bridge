@@ -1,0 +1,26 @@
+; ESP32-S3 语音终端
+; 硬件：ESP32-S3 (8MB PSRAM / 16MB Flash) + INMP441(I2S) + SSD1306(I2C)
+
+[env:esp32s3]
+platform = espressif32
+board = esp32-s3-devkitc-1
+framework = arduino
+
+; 8MB PSRAM 需要 OPI 模式，Flash 为 QIO
+board_build.arduino.memory_type = qio_opi
+board_upload.flash_size = 16MB
+board_build.partitions = default_16MB.csv
+board_build.filesystem = littlefs
+
+monitor_speed = 115200
+upload_speed = 921600
+
+build_flags =
+    -DCORE_DEBUG_LEVEL=2
+    -DARDUINO_USB_MODE=1
+    -DARDUINO_USB_CDC_ON_BOOT=1
+
+lib_deps =
+    adafruit/Adafruit SSD1306@^2.5.9
+    adafruit/Adafruit GFX Library@^1.11.9
+    links2004/WebSockets@^2.4.1

@@ -1,0 +1,104 @@
+// ESP32-S3 语音终端 —— 第一版：联网 + 显示 + 与电脑握手
+// 本版本不含录音与播放，只验证硬件链路。
+
+#include <Arduino.h>
+#include <WiFi.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <WebSocketsClient.h>
+
+#include "pins.h"
+#include "secrets.h"
+
+#define SCREEN_W 128
+#define SCREEN_H 64
+#define OLED_ADDR 0x3C
+
+Adafruit_SSD1306 display(SCREEN_W, SCREEN_H, &Wire, -1);
+WebSocketsClient ws;
+
+static unsigned long lastReport = 0;
+static bool wsConnected = false;
+
+void showLines(const char* l1, const char* l2 = "", const char* l3 = "") {
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(0, 0);
+    display.println(l1);
+    display.println(l2);
+    display.println(l3);
+    display.display();
+}
+
+void onWsEvent(WStype_t type, uint8_t* payload, size_t length) {
+    switch (type) {
+        case WStype_CONNECTED:
+            wsConnected = true;
+            Serial.println("[WS] connected");
+            showLines("WS: connected", WiFi.localIP().toString().c_str(), "");
+            ws.sendTXT("{\"type\":\"hello\",\"from\":\"esp32\"}");
+            break;
+        case WStype_DISCONNECTED:
+            wsConnected = false;
+            Serial.println("[WS] disconnected");
+            showLines("WS: offline", WiFi.localIP().toString().c_str(), "retrying...");
+            break;
+        case WStype_TEXT: {
+            Serial.printf("[WS] recv: %.*s\n", (int)length, payload);
+            String msg((const char*)payload, length);
+            showLines("MSG:", msg.substring(0, 40).c_str(), "");
+            break;
+        }
+        default:
+            break;
+    }
+}
+
+void setup() {
+    Serial.begin(115200);
+    delay(300);
+    Serial.println("\n=== ESP32-S3 terminal boot ===");
+
+    Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
+    if (!display.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR)) {
+        Serial.println("[OLED] init failed, check wiring/address");
+    } else {
+        showLines("Booting...", "", "");
+    }
+
+    WiFi.mode(WIFI_STA);
+    WiFi.begin(WIFI_SSID, WIFI_PASS);
+    showLines("WiFi connecting", WIFI_SSID, "");
+
+    unsigned long t0 = millis();
+    while (WiFi.status() != WL_CONNECTED && millis() - t0 < 20000) {
+        delay(300);
+        Serial.print(".");
+    }
+
+    if (WiFi.status() == WL_CONNECTED) {
+        Serial.printf("\n[WiFi] IP = %s\n", WiFi.localIP().toString().c_str());
+        showLines("WiFi OK", WiFi.localIP().toString().c_str(), "");
+        ws.begin(BRIDGE_HOST, BRIDGE_PORT, "/");
+        ws.onEvent(onWsEvent);
+        ws.setReconnectInterval(3000);
+    } else {
+        Serial.println("\n[WiFi] failed");
+        showLines("WiFi FAILED", WIFI_SSID, "check 2.4GHz");
+    }
+}
+
+void loop() {
+    ws.loop();
+
+    if (millis() - lastReport > 10000) {
+        lastReport = millis();
+        Serial.printf("[status] wifi=%d ws=%d heap=%u\n",
+                      WiFi.status() == WL_CONNECTED, wsConnected, ESP.getFreeHeap());
+        if (wsConnected) {
+            ws.sendTXT("{\"type\":\"ping\",\"from\":\"esp32\"}");
+        }
+    }
+}

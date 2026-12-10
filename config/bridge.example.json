@@ -1,0 +1,6 @@
+{
+  "hub_url": "ws://127.0.0.1:49880",
+  "token_file": "config/hub.token",
+  "codex_exe": "<你的 codex.exe 绝对路径>",
+  "log_file": "logs/bridge.log"
+}
