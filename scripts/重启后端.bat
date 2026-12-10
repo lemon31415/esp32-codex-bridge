@@ -5,7 +5,7 @@ for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":49880" ^| findstr LISTENING
   taskkill /PID %%a /F >nul 2>&1
   echo   stopped PID %%a
 )
-timeout /t 2 >nul
+ping -n 3 127.0.0.1 >nul
 echo.
 echo Done. Now reopen Codex desktop.
 echo The backend will restart with the new config (web search enabled).

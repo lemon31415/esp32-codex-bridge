@@ -11,4 +11,4 @@ echo ?????? %PID% ...
 taskkill /PID %PID% /F >nul 2>&1
 del "data\recorder.pid" >nul 2>&1
 echo ????
-timeout /t 2 >nul
+ping -n 3 127.0.0.1 >nul

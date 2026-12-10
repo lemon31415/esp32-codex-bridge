@@ -5,4 +5,4 @@ start "" /b "%LOCALAPPDATA%\Programs\Python\Python312\pythonw.exe" "desktop_brid
 echo ?????????????
 echo ???: data\research.db
 echo ????? scripts\stop-recorder.bat
-timeout /t 3 >nul
+ping -n 4 127.0.0.1 >nul
