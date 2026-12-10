@@ -2,7 +2,7 @@
 import json, os, queue, socket, subprocess, sys, threading, time
 from websockets.sync.client import connect
 
-CODEX = r"C:\Users\<user>\AppData\Local\OpenAI\Codex\bin\xxxxxxxxxxxx\codex.exe"
+CODEX = r"C:\Users\YOURNAME\AppData\Local\OpenAI\Codex\bin\xxxxxxxxxxxx\codex.exe"
 SHIM  = r"D:\CodexWorkspace\esp32-codex-bridge\proto\codexshim.exe"
 PROTO = r"D:\CodexWorkspace\esp32-codex-bridge\proto"
 HOME  = r"D:\CodexWorkspace\.tmp\codex-probe\home"

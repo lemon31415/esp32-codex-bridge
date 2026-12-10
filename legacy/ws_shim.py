@@ -20,7 +20,7 @@ CONFIG_PATH = os.path.join(ROOT, "config", "bridge.local.json")
 DEFAULTS = {
     "hub_url": "ws://127.0.0.1:49880",
     "token_file": "config/hub.token",
-    "codex_exe": r"C:\Users\<user>\AppData\Local\OpenAI\Codex\bin\xxxxxxxxxxxx\codex.exe",
+    "codex_exe": r"C:\Users\YOURNAME\AppData\Local\OpenAI\Codex\bin\xxxxxxxxxxxx\codex.exe",
     "log_file": "proto/bridge.log",
 }
 

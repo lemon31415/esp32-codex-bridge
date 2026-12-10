@@ -1,7 +1,7 @@
 # 修复记录：「无法加载 ChatGPT 配置」（config.toml web_search 非法枚举）
 
 - 日期：2026-12-02
-- 现象：Codex 桌面版启动弹「无法加载 ChatGPT 配置」，文件定位到 `C:\Users\<user>\.codex\config.toml:6:14`
+- 现象：Codex 桌面版启动弹「无法加载 ChatGPT 配置」，文件定位到 `C:\Users\YOURNAME\.codex\config.toml:6:14`
 - 报错原文：`unknown variant \`enabled\`, expected one of \`disabled\`, \`cached\`, \`indexed\`, \`live\``
 - 结论：`web_search` 是**枚举字段**，只接受 4 个字面量；被写成了不存在的 `"enabled"`。与网络、桥接层无关。
 
@@ -17,7 +17,7 @@ web_search = "enabled"     # 非法：schema 里没有 enabled 这个 variant
 
 ```
 warning [bundled-plugins] bundled_plugins_reconcile_failed
-  errorMessage="failed to reload config: C:\Users\<user>\.codex\config.toml:6:14: unknown variant `enabled`, ..."
+  errorMessage="failed to reload config: C:\Users\YOURNAME\.codex\config.toml:6:14: unknown variant `enabled`, ..."
 warning Desktop startup policy read failed attempt=1 phase=policy-read reason=config retrying=false
 ```
 
@@ -42,8 +42,8 @@ warning Desktop startup policy read failed attempt=1 phase=policy-read reason=co
 + web_search = "cached"
 ```
 
-- 文件：`C:\Users\<user>\.codex\config.toml`
-- 备份：`C:\Users\<user>\.codex\config.toml.bak-websearch-20261201`（3651 字节）
+- 文件：`C:\Users\YOURNAME\.codex\config.toml`
+- 备份：`C:\Users\YOURNAME\.codex\config.toml.bak-websearch-20261201`（3651 字节）
 
 ## 验证
 
@@ -68,7 +68,7 @@ if (!runServer || oneshot) { Log("passthrough -> native: " + ...); }
 ## 回滚
 
 ```
-copy /Y "C:\Users\<user>\.codex\config.toml.bak-websearch-20261201" "C:\Users\<user>\.codex\config.toml"
+copy /Y "C:\Users\YOURNAME\.codex\config.toml.bak-websearch-20261201" "C:\Users\YOURNAME\.codex\config.toml"
 ```
 
 （回滚会把 `web_search` 恢复到事故前的 `"disabled"`；想要开启搜索就填 `cached` / `indexed` / `live` 之一，别写 `enabled` / `true`。）

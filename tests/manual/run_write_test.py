@@ -8,7 +8,7 @@ try:
 except Exception:
     pass
 
-CODEX = r"C:\Users\<user>\AppData\Local\OpenAI\Codex\bin\xxxxxxxxxxxx\codex.exe"
+CODEX = r"C:\Users\YOURNAME\AppData\Local\OpenAI\Codex\bin\xxxxxxxxxxxx\codex.exe"
 TID = "00000000-0000-0000-0000-000000000000"
 CWD = r"D:\CodexWorkspace"
 OUTDIR = r"D:\CodexWorkspace\esp32-codex-bridge"

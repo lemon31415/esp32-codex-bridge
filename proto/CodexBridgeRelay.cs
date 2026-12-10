@@ -17,7 +17,7 @@ class Program
     static string TOKEN_FILE;
     static string LOG;
 
-    const string DEFAULT_REAL = @"C:\Users\<user>\AppData\Local\OpenAI\Codex\bin\xxxxxxxxxxxx\codex.exe";
+    const string DEFAULT_REAL = @"C:\Users\YOURNAME\AppData\Local\OpenAI\Codex\bin\xxxxxxxxxxxx\codex.exe";
     static readonly string[] ONESHOT = { "--print-startup-config", "--version", "-V", "--help", "-h" };
 
     static void Main(string[] args)

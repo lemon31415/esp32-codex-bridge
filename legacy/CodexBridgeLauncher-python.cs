@@ -6,7 +6,7 @@ using System.Threading;
 
 class Program
 {
-    const string PY = @"C:\Users\<user>\AppData\Local\Programs\Python\Python312\python.exe";
+    const string PY = @"C:\Users\YOURNAME\AppData\Local\Programs\Python\Python312\python.exe";
     const string SCRIPT = @"D:\CodexWorkspace\esp32-codex-bridge\proto\ws_shim.py";
     const string LOG = @"D:\CodexWorkspace\esp32-codex-bridge\proto\bridge-stderr.log";
 

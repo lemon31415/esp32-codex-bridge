@@ -205,12 +205,12 @@ add_table(
         ['安装位置', 'C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1120.6357.0_x64__2p2nqsd0c76g0'],
         ['主程序', 'app\\ChatGPT.exe，界面基于 Electron'],
         ['运行时组件', 'OpenAI.CodexPrimaryRuntime 版本 26.1123.915.0'],
-        ['命令行工具', '已存在，C:\\Users\\<user>\\AppData\\Local\\OpenAI\\Codex\\bin\\xxxxxxxxxxxx\\codex.exe'],
+        ['命令行工具', '已存在，C:\\Users\\YOURNAME\\AppData\\Local\\OpenAI\\Codex\\bin\\xxxxxxxxxxxx\\codex.exe'],
         ['命令行版本', '0.171.0-alpha.13.2，与会话存档记录的版本一致'],
         ['App Server', '随附可用，命令为 codex app-server，标注为实验性'],
         ['接口规模', '客户端方法 189 个，服务端通知 87 个'],
-        ['会话存储', '会话存档与索引均位于 C:\\Users\\<user>\\.codex\\sessions'],
-        ['模型提供方', 'dashscope，配置文件 C:\\Users\\<user>\\.codex\\config.toml'],
+        ['会话存储', '会话存档与索引均位于 C:\\Users\\YOURNAME\\.codex\\sessions'],
+        ['模型提供方', 'dashscope，配置文件 C:\\Users\\YOURNAME\\.codex\\config.toml'],
     ],
     [3.6, 11.8]
 )
